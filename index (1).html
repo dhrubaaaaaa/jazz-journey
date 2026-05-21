@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jazz Journey</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07080f;--bg2:#0c0e1a;--bg3:#111425;--bg4:#181c2e;
+  --p:#8b5cf6;--p2:#7c3aed;--p3:#a78bfa;--p4:#c4b5fd;
+  --cyan:#22d3ee;--gold:#f59e0b;--rose:#f43f5e;--emerald:#10b981;--blue:#3b82f6;
+  --t1:#f8fafc;--t2:#94a3b8;--t3:#475569;
+  --g:rgba(255,255,255,0.035);--gb:rgba(255,255,255,0.07);--gh:rgba(255,255,255,0.055);
+  --serif:'DM Serif Display',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --mono:'JetBrains Mono',monospace;
+  --r:12px;--r2:16px;--r3:20px;
+}
+body{font-family:var(--sans);background:var(--bg);color:var(--t1);min-height:100vh;overflow-x:hidden}
+.app{display:flex;height:100vh;overflow:hidden}
+
+/* ── Sidebar ── */
+.sidebar{width:230px;min-width:230px;background:var(--bg2);border-right:1px solid var(--gb);display:flex;flex-direction:column;padding:22px 14px;gap:2px;overflow-y:auto;z-index:10}
+.logo{padding:6px 10px 24px;display:flex;align-items:center;gap:10px}
+.logo-mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--p),var(--cyan));display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.logo-text{font-family:var(--serif);font-size:17px;color:var(--t1);line-height:1.1}
+.logo-sub{font-size:10px;color:var(--t3);letter-spacing:0.5px}
+.nav-section{font-size:9.5px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--t3);padding:14px 10px 5px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--r);cursor:pointer;font-size:13.5px;color:var(--t2);transition:all 0.15s;border:1px solid transparent}
+.nav-item:hover{background:var(--g);color:var(--t1);border-color:var(--gb)}
+.nav-item.active{background:rgba(139,92,246,0.14);color:var(--p3);border-color:rgba(139,92,246,0.22)}
+.nav-item i{font-size:16px;width:20px;text-align:center}
+.nav-badge{margin-left:auto;font-size:10px;background:rgba(139,92,246,0.2);color:var(--p3);padding:2px 7px;border-radius:10px;font-weight:600}
+.sidebar-bottom{margin-top:auto;padding:14px;background:var(--g);border:1px solid var(--gb);border-radius:var(--r2)}
+.xp-row{display:flex;justify-content:space-between;font-size:11px;color:var(--t3);margin-bottom:7px}
+.xp-track{height:3px;background:rgba(255,255,255,0.07);border-radius:3px;overflow:hidden}
+.xp-fill{height:100%;background:linear-gradient(90deg,var(--p),var(--cyan));border-radius:3px;transition:width 0.8s ease}
+.streak-row{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;color:var(--t2)}
+
+/* ── Main ── */
+.main{flex:1;overflow-y:auto;background:var(--bg)}
+.page{padding:36px 40px;min-height:100%}
+.page-header{margin-bottom:28px}
+.page-title{font-family:var(--serif);font-size:30px;color:var(--t1);line-height:1;margin-bottom:5px}
+.page-sub{font-size:14px;color:var(--t3);font-weight:300}
+.section-title{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--t3);margin-bottom:14px}
+
+/* ── Cards ── */
+.card{background:var(--g);border:1px solid var(--gb);border-radius:var(--r2);padding:20px;transition:border-color 0.2s}
+.card:hover{border-color:rgba(255,255,255,0.11)}
+.card-sm{padding:14px 16px}
+.stat-label{font-size:10.5px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--t3);margin-bottom:7px}
+.stat-val{font-family:var(--serif);font-size:32px;color:var(--t1);line-height:1}
+.stat-sub{font-size:12px;color:var(--t3);margin-top:4px}
+
+/* ── Grid ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+
+/* ── Badges ── */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500;letter-spacing:0.3px}
+.bp{background:rgba(139,92,246,0.14);color:var(--p3);border:1px solid rgba(139,92,246,0.2)}
+.bc{background:rgba(34,211,238,0.1);color:var(--cyan);border:1px solid rgba(34,211,238,0.18)}
+.bg_{background:rgba(16,185,129,0.1);color:var(--emerald);border:1px solid rgba(16,185,129,0.18)}
+.br{background:rgba(244,63,94,0.1);color:var(--rose);border:1px solid rgba(244,63,94,0.18)}
+.ba{background:rgba(245,158,11,0.1);color:var(--gold);border:1px solid rgba(245,158,11,0.18)}
+.bb{background:rgba(59,130,246,0.1);color:var(--blue);border:1px solid rgba(59,130,246,0.18)}
+
+/* ── Progress ── */
+.prog{height:4px;background:rgba(255,255,255,0.06);border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;border-radius:4px;transition:width 0.8s ease}
+
+/* ── Ring ── */
+.ring-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center}
+.ring-center{position:absolute;text-align:center}
+.ring-pct{font-family:var(--serif);font-size:20px;color:var(--t1);line-height:1}
+.ring-lbl{font-size:9px;color:var(--t3);letter-spacing:1px}
+
+/* ── Checklist ── */
+.check-row{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.04);cursor:pointer;transition:opacity 0.2s}
+.check-row:last-child{border-bottom:none}
+.check-row:hover{opacity:0.85}
+.cb{width:17px;height:17px;border-radius:5px;border:1.5px solid var(--t3);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s}
+.cb.on{background:var(--p2);border-color:var(--p2)}
+.cb-txt{font-size:13.5px;color:var(--t2);transition:all 0.2s}
+.cb-txt.on{color:var(--t3);text-decoration:line-through}
+
+/* ── Buttons ── */
+.btn{padding:9px 18px;border-radius:var(--r);border:none;cursor:pointer;font-size:13.5px;font-weight:500;font-family:var(--sans);transition:all 0.15s;display:inline-flex;align-items:center;gap:6px}
+.btn-p{background:var(--p2);color:#fff}
+.btn-p:hover{background:var(--p)}
+.btn-g{background:var(--g);color:var(--t2);border:1px solid var(--gb)}
+.btn-g:hover{background:var(--gh);color:var(--t1)}
+.btn-sm{padding:6px 13px;font-size:12.5px}
+
+/* ── Inputs ── */
+input[type=text],input[type=password],textarea,select{background:var(--g);border:1px solid var(--gb);border-radius:var(--r);padding:9px 13px;font-size:13.5px;color:var(--t1);outline:none;font-family:var(--sans);width:100%;transition:border-color 0.15s}
+input[type=text]:focus,input[type=password]:focus,textarea:focus,select:focus{border-color:rgba(139,92,246,0.45)}
+input::placeholder,textarea::placeholder{color:var(--t3)}
+textarea{resize:vertical}
+select{appearance:none;cursor:pointer;color:var(--t2)}
+.input-wrap{position:relative}
+.input-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--t3);font-size:15px;pointer-events:none}
+.input-has-icon{padding-left:36px!important}
+
+/* ── Chord cards ── */
+.chord-card{background:var(--g);border:1px solid var(--gb);border-radius:var(--r2);padding:18px;cursor:default;transition:all 0.2s;position:relative;overflow:hidden}
+.chord-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;border-radius:var(--r2) var(--r2) 0 0;opacity:0;transition:opacity 0.2s}
+.chord-card:hover{border-color:rgba(139,92,246,0.28)}
+.chord-card:hover::before{opacity:1}
+.chord-name{font-size:13.5px;font-weight:500;color:var(--t1);margin-bottom:4px}
+.chord-artist{font-size:11px;color:var(--t3);margin-bottom:10px}
+.chord-prog{font-family:var(--mono);font-size:13px;color:var(--p3);line-height:1.8;margin-bottom:10px}
+.chord-theory{font-size:12px;color:var(--t3);line-height:1.6;margin-bottom:10px;border-top:1px solid rgba(255,255,255,0.04);padding-top:10px}
+.fav-btn{position:absolute;top:14px;right:14px;cursor:pointer;font-size:17px;transition:all 0.2s;color:var(--t3)}
+.fav-btn.on{color:var(--rose)}
+
+/* ── Phase accordion ── */
+.phase{background:var(--g);border:1px solid var(--gb);border-radius:var(--r2);margin-bottom:10px;overflow:hidden}
+.phase-head{display:flex;align-items:center;gap:12px;padding:15px 18px;cursor:pointer;transition:background 0.15s}
+.phase-head:hover{background:var(--gh)}
+.phase-num{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:600;flex-shrink:0}
+.phase-name{font-size:14.5px;font-weight:500;color:var(--t1);flex:1}
+.phase-body{border-top:1px solid rgba(255,255,255,0.04);padding:4px 18px 16px}
+.task{display:flex;align-items:center;gap:9px;padding:7px 0;cursor:pointer}
+.tcb{width:15px;height:15px;border-radius:4px;border:1.5px solid var(--t3);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s}
+.tcb.on{border-color:var(--p2);background:var(--p2)}
+.tlbl{font-size:13px;color:var(--t2);transition:all 0.2s}
+.tlbl.on{color:var(--t3);text-decoration:line-through}
+
+/* ── AI Chat ── */
+.chat-area{display:flex;flex-direction:column;gap:12px;max-height:400px;overflow-y:auto;margin-bottom:16px;padding-right:4px;scrollbar-width:thin;scrollbar-color:var(--gb) transparent}
+.msg{max-width:88%;font-size:13.5px;line-height:1.65;border-radius:14px;padding:11px 14px}
+.msg-u{align-self:flex-end;background:rgba(139,92,246,0.18);border:1px solid rgba(139,92,246,0.25);color:var(--t1);border-radius:14px 14px 3px 14px}
+.msg-a{align-self:flex-start;background:var(--bg3);border:1px solid var(--gb);color:var(--t2);border-radius:3px 14px 14px 14px}
+.msg-a strong{color:var(--p3);font-weight:600}
+.msg-a code{font-family:var(--mono);font-size:12px;background:rgba(255,255,255,0.06);padding:1px 5px;border-radius:4px;color:var(--cyan)}
+.chat-input-row{display:flex;gap:8px}
+.chat-input{flex:1;background:var(--bg3);border:1px solid var(--gb);border-radius:var(--r);padding:10px 14px;font-size:13.5px;color:var(--t1);outline:none;font-family:var(--sans)}
+.chat-input:focus{border-color:rgba(139,92,246,0.45)}
+.chip{padding:7px 13px;border-radius:22px;background:var(--g);border:1px solid var(--gb);font-size:12px;color:var(--t2);cursor:pointer;transition:all 0.15s;white-space:nowrap;font-family:var(--sans)}
+.chip:hover{background:rgba(139,92,246,0.12);color:var(--p3);border-color:rgba(139,92,246,0.25)}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.typing{display:flex;gap:4px;align-items:center;padding:11px 14px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--t3);animation:bounce 1.2s infinite}
+.dot:nth-child(2){animation-delay:0.2s}.dot:nth-child(3){animation-delay:0.4s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+
+/* ── Resources ── */
+.resource-card{background:var(--g);border:1px solid var(--gb);border-radius:var(--r2);padding:16px;transition:all 0.2s;cursor:default}
+.resource-card:hover{border-color:rgba(139,92,246,0.25);background:var(--gh)}
+.resource-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;margin-bottom:10px}
+.resource-name{font-size:14px;font-weight:500;color:var(--t1);margin-bottom:3px}
+.resource-sub{font-size:12px;color:var(--t3);line-height:1.5;margin-bottom:10px}
+.resource-link{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--p3);text-decoration:none;transition:color 0.15s}
+.resource-link:hover{color:var(--p4)}
+.res-tabs{display:flex;gap:6px;margin-bottom:20px}
+.res-tab{padding:7px 16px;border-radius:22px;font-size:12.5px;font-weight:500;border:1px solid var(--gb);cursor:pointer;background:transparent;color:var(--t3);transition:all 0.15s;font-family:var(--sans)}
+.res-tab.active{background:rgba(139,92,246,0.14);color:var(--p3);border-color:rgba(139,92,246,0.25)}
+
+/* ── Journal ── */
+.j-entry{background:var(--g);border:1px solid var(--gb);border-radius:var(--r2);padding:18px;margin-bottom:12px}
+.j-date{font-size:11px;color:var(--t3);margin-bottom:5px;font-family:var(--mono)}
+.j-title{font-family:var(--serif);font-size:18px;color:var(--t1);margin-bottom:8px}
+.j-body{font-size:13.5px;color:var(--t2);line-height:1.7;margin-bottom:12px}
+.j-tags{display:flex;gap:6px;flex-wrap:wrap}
+
+/* ── Song study ── */
+.song-card{background:var(--g);border:1px solid var(--gb);border-radius:var(--r2);padding:18px;margin-bottom:12px}
+.song-title{font-family:var(--serif);font-size:19px;color:var(--t1)}
+.song-artist{font-size:12.5px;color:var(--t3);margin-bottom:13px}
+.s-section{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.04)}
+.s-label{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--t3);margin-bottom:5px}
+.s-val{font-size:13.5px;color:var(--t2);line-height:1.6}
+.prog-mono{font-family:var(--mono);font-size:13px;color:var(--p3);line-height:1.8}
+
+/* ── API key setup ── */
+.api-setup{background:linear-gradient(135deg,rgba(139,92,246,0.08),rgba(34,211,238,0.05));border:1px solid rgba(139,92,246,0.18);border-radius:var(--r2);padding:18px;margin-bottom:18px}
+.api-title{font-size:13.5px;font-weight:500;color:var(--p3);margin-bottom:6px;display:flex;align-items:center;gap:7px}
+.api-body{font-size:12.5px;color:var(--t3);line-height:1.6;margin-bottom:12px}
+.api-row{display:flex;gap:8px}
+
+/* ── Mood filter ── */
+.mood-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.mood-btn{padding:5px 13px;border-radius:20px;font-size:12px;font-weight:500;border:1px solid var(--gb);cursor:pointer;background:transparent;color:var(--t3);transition:all 0.15s;font-family:var(--sans)}
+.mood-btn.active{background:rgba(139,92,246,0.14);color:var(--p3);border-color:rgba(139,92,246,0.25)}
+
+/* ── Timer ── */
+.timer-big{font-family:var(--mono);font-size:76px;font-weight:400;color:var(--t1);text-align:center;letter-spacing:-3px;line-height:1}
+
+/* ── Analytics bars ── */
+.week-bars{display:flex;align-items:flex-end;gap:8px;height:90px}
+.wbar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.wbar{width:100%;border-radius:4px 4px 0 0;min-height:4px;transition:height 0.8s ease}
+.wbar-lbl{font-size:10px;color:var(--t3);margin-top:5px}
+
+/* ── Misc ── */
+.divider{height:1px;background:var(--gb);margin:20px 0}
+.flex{display:flex}.ac{align-items:center}.jb{justify-content:space-between}.gap6{gap:6px}.gap8{gap:8px}.gap10{gap:10px}.gap12{gap:12px}.gap16{gap:16px}.gap20{gap:20px}
+.fc{flex-direction:column}.f1{flex:1}.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt20{margin-top:20px}.mb8{margin-bottom:8px}.mb12{margin-bottom:12px}.mb16{margin-bottom:16px}.mb20{margin-bottom:20px}
+.w100{width:100%}
+.tip-card{background:linear-gradient(135deg,rgba(139,92,246,0.1),rgba(34,211,238,0.06));border:1px solid rgba(139,92,246,0.18);border-radius:var(--r2);padding:16px}
+.tip-lbl{font-size:11.5px;font-weight:600;color:var(--p3);margin-bottom:7px;display:flex;align-items:center;gap:6px}
+.tip-txt{font-size:13px;color:rgba(167,139,250,0.9);line-height:1.65}
+
+@media(max-width:780px){
+  .sidebar{width:58px;min-width:58px;padding:16px 8px}
+  .nav-item span,.logo-text,.logo-sub,.nav-section,.nav-badge,.sidebar-bottom .xp-row span:last-child,.streak-row span{display:none}
+  .logo{padding:6px 4px 24px;justify-content:center}
+  .nav-item{justify-content:center;padding:10px 0}
+  .logo-mark{width:28px;height:28px}
+  .page{padding:20px 16px}
+  .g4{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:1fr 1fr}
+  .g2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const{useState,useEffect,useRef,useCallback}=React;
+const h=React.createElement;
+const LS=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}};
+const SS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+// Normalize prog field — always returns an array
+const normProg=p=>Array.isArray(p)?p:typeof p==='string'?p.split(/\s*[→\-,]\s*/).filter(Boolean):[];
+
+// ── Migration: clear stale chord data with string prog ─────────
+try{
+  const raw=localStorage.getItem('chords');
+  if(raw){
+    const parsed=JSON.parse(raw);
+    if(parsed.length>0&&!Array.isArray(parsed[0].prog)){
+      localStorage.removeItem('chords');
+    }
+  }
+}catch(e){}
+
+// ── Data ──────────────────────────────────────────────────────────
+const PHASES=[
+  {id:1,name:'Jazz Foundations',color:'#8b5cf6',tasks:['Learn maj7 chords (Cmaj7, Fmaj7, Gmaj7)','Learn m7 chords (Dm7, Am7, Em7)','Learn dominant 7 chords (G7, C7, D7)','Learn diminished chords (Bdim7, F#dim7)','Learn shell voicings (root, 3rd, 7th only)','Learn rootless voicings (drop the root)','Play ii–V–I in all 12 keys','Understand chord function (tonic, subdominant, dominant)','Practice smooth voice leading — move one voice at a time']},
+  {id:2,name:'Chord Vocabulary',color:'#22d3ee',tasks:['Learn maj9 chords (add the 9th = 2nd)','Learn m9 chords (Dm9, Am9)','Learn 13 chords (G13 = G7 + 13th on top)','Learn maj7#11 (Lydian sound — dreamy!)','Practice sus2 and sus4 chords','Learn slash chords (G/B, F/C, C/E)','Practice pedal tones with moving harmony','Create 10 original dreamy progressions','Practice smooth inversions through chord changes']},
+  {id:3,name:'Ear Training & Rhythm',color:'#f59e0b',tasks:['Identify maj7, m7, dom7 by ear','Sing intervals (P4, P5, m3, M3, tritone)','Transcribe a melody by ear weekly','Learn one song by ear every 2 weeks','Practice laid-back groove (play behind beat 2)','Practice palm muted ghost-note strumming','Practice syncopation: anticipate beat 1','Play with a metronome at 70% speed first']},
+  {id:4,name:'Improvisation',color:'#10b981',tasks:['Solo using only chord tones (1,3,5,7)','Target the 3rd and 7th on beat 1','Learn 3 Wes Montgomery octave phrases','Learn Grant Green licks over blues','Transpose a phrase to all 12 keys','Solo over a full ii–V–I–VI loop','Improvise with 2-bar restrictions (limit = freedom)']},
+  {id:5,name:'Neo Soul / R&B Integration',color:'#f43f5e',tasks:['Analyze Frank Ocean — Blonde chord choices','Analyze Daniel Caesar — Freudian harmony','Analyze Tom Misch — Geography grooves','Create ambient 4-chord loops with reverb','Practice suspended harmony (sus2, sus4, add9)','Write 5 dreamy original progressions','Create an emotional chorus with a lift chord']},
+  {id:6,name:'Composition & Arrangement',color:'#a78bfa',tasks:['Learn borrowed chords (bVII, bIII from parallel minor)','Understand modal interchange (borrow from Dorian, Phrygian)','Learn secondary dominants (V/ii, V/IV)','Learn tritone substitution (sub V with bII7)','Arrange a full song: intro, verse, chorus, bridge, outro','Create tension with unresolved dominants','Build emotional peaks with dynamic swells']},
+  {id:7,name:'Your Sound',color:'#f59e0b',tasks:['Define your emotional palette (3 words)','Create your signature chord voicing style','Dial in your signature guitar tone (amp+pedals)','Finish 3 original complete songs','Build a personal chord library in the Vault','Record 10 improvisation sessions — listen back','Release one recording publicly']},
+];
+
+const CHORDS=[
+  {id:1,name:'Neo Soul Sunday',style:'neo-soul',mood:'Dreamy',prog:['Cmaj9','Am9','Fmaj7','G13sus4'],theory:'i–vi–IV–V with extensions. The maj9 and m9 give floating quality. sus4 on V delays resolution — classic neo-soul tension.',artist:'Frank Ocean / H.E.R. style'},
+  {id:2,name:'Blonde Moment',style:'neo-soul',mood:'Emotional',prog:['Ebmaj7','Cm9','Abmaj7#11','Bbsus4'],theory:'I–vi–IV–V in Eb. The #11 on Abmaj7 creates Lydian sound. Bbsus4 never resolves — mimics Frank Ocean\'s unresolved harmonic language.',artist:'Frank Ocean — Blonde era'},
+  {id:3,name:'Late Night ii–V–I',style:'jazz',mood:'Jazz',prog:['Dm9','G13','Cmaj7#11','A7alt'],theory:'Classic jazz ii–V–I–VI. m9 softens the ii. G13 = rootless dominant voicing. #11 on Imaj7 = Lydian tonic. A7alt sets up next cycle.',artist:'Bill Evans / Wes Montgomery style'},
+  {id:4,name:'Freudian Verse',style:'neo-soul',mood:'Warm',prog:['Gmaj9','Em11','Cmaj7','Dsus4→D'],theory:'I–iii–IV–V in G. Em11 includes 9th, 11th — very open, modern. The sus4→D resolution is satisfying without being cliché.',artist:'Daniel Caesar — Freudian'},
+  {id:5,name:'Geography Groove',style:'neo-soul',mood:'Sunny',prog:['Fmaj9','Dm9','Bbmaj7','C9sus4'],theory:'Tom Misch style. maj9 on I gives brightness. dm9 keeps richness. sus4 on V with the 9th added = soulful bounce.',artist:'Tom Misch — Geography'},
+  {id:6,name:'Shoegaze Cloud',style:'shoegaze',mood:'Dreamy',prog:['Fmaj7sus2','Csus2','Am(add9)','Gsus4'],theory:'All chords avoid the 3rd — maximum ambiguity. Layered with reverb these become textural pads. The add9 on Am gives hope inside sadness.',artist:'Slowdive / Beach House style'},
+  {id:7,name:'Sad Hours',style:'neo-soul',mood:'Sad',prog:['Am9','Fmaj7','Cmaj9','Em7b6'],theory:'Minor to major shift creates bittersweet feeling. Em7b6 (Em7 with Db note) = borrowed from Phrygian — unexpected darkness.',artist:'SZA / Summer Walker style'},
+  {id:8,name:'Modal Dream',style:'jazz',mood:'Introspective',prog:['Dm7','Em7b5','Fmaj7#11','G7sus4'],theory:'Dorian modal center on D. Em7b5 = locrian flavor. Fmaj7#11 = Lydian lift. G7sus4 refuses to resolve — modern jazz language.',artist:'Miles Davis — Kind of Blue era'},
+  {id:9,name:'Tritone Trick',style:'jazz',mood:'Sophisticated',prog:['Cmaj7','Db7#11','Cmaj7','Ab13'],theory:'Db7 is the tritone sub of G7. Same function, completely different color. Ab13 sub of D7 — use in bebop/post-bop contexts.',artist:'Herbie Hancock / Kenny Barron style'},
+  {id:10,name:'R&B Lift',style:'rnb',mood:'Uplifting',prog:['Bbmaj9','Gm9','Ebmaj7','F13'],theory:'Standard I–vi–IV–V with lush extensions in Bb. Common in classic R&B. The 9th on every chord = modern production sound.',artist:'Musiq Soulchild / Erykah Badu style'},
+  {id:11,name:'Ambient Loop',style:'ambient',mood:'Meditative',prog:['Cmaj7','Fmaj7','Cmaj7','Am7'],theory:'Two-chord oscillation with color variation. Used in lo-fi and ambient music. The simplicity creates space for melody and improvisation.',artist:'Nils Frahm / Jon Bellion texture'},
+  {id:12,name:'Parker Blues',style:'jazz',mood:'Bluesy',prog:['F7','Bb7','F7','Cm7→F7'],theory:'Basic jazz blues changes. Play F Mixolydian and blues scale. The IV chord (Bb7) is the emotional peak of the 12-bar cycle.',artist:'Charlie Parker / Grant Green style'},
+];
+
+const SONGS=[
+  {id:1,title:'Pyramids',artist:'Frank Ocean',key:'C major / A minor',chords:'Cmaj7 → Am9 → Fmaj9 → G13sus4',analysis:'Uses a hypnotic Cmaj7–Am9 vamp as its emotional core. The sus4 on the G never fully resolves — keeps you in a dream state. Bass plays independent lines creating counterpoint against the harmony.',notes:'Listen for: the bass pedal tone on the bridge. The chord doesn\'t change but the bass movement creates harmonic motion.',learned:true},
+  {id:2,title:'Get You',artist:'Daniel Caesar',key:'G major',chords:'Gmaj9 → Em11 → Cmaj7 → D9sus4',analysis:'I–iii–IV–V with heavy extensions. Em11 is the emotional center — the 11th (open A string) rings beautifully on guitar. The Dsus4 resolution is satisfying but not corny.',notes:'Capo 2 version: Fmaj9 → Dm11 → Bbmaj7 → Csus4. Study the slow chord rhythm — long sustains, minimal movement.',learned:false},
+  {id:3,title:'Taxi Cab',artist:'Tom Misch',key:'F major',chords:'Fmaj9 → Dm9 → Bbmaj7 → C9sus4',analysis:'Classic neo-soul I–vi–IV–V with groove emphasis. The 9th extension on every chord is Tom\'s signature. Syncopated strumming lands on upbeats.',notes:'The guitar tone: single coil pickup, slight compression, subtle chorus. No distortion. Space between strums is as important as the chords.',learned:false},
+];
+
+const RESOURCES={
+  youtubers:[
+    {name:'Adam Neely',sub:'Music theory deep dives, jazz bass, neo-soul analysis',icon:'🎸',level:'All levels',focus:'Theory & culture',url:'https://youtube.com/@AdamNeely'},
+    {name:'Rick Beato',sub:'Pro-level analysis of jazz, harmony, what makes songs great',icon:'🎵',level:'Intermediate+',focus:'Harmony & production',url:'https://youtube.com/@RickBeato'},
+    {name:'Paul Davids',sub:'Tone, technique, and deep musical insight for guitarists',icon:'🎶',level:'Intermediate',focus:'Guitar technique',url:'https://youtube.com/@PaulDavids'},
+    {name:'Ben Levin',sub:'Weird jazz, neo-soul, composition — genuinely funny & deep',icon:'🎹',level:'All levels',focus:'Composition & improv',url:'https://youtube.com/@BenLevinGroup'},
+    {name:'Signals Music Studio',sub:'Jacob Collier, Frank Ocean, chord analysis done right',icon:'🔬',level:'Intermediate',focus:'Chord & theory analysis',url:'https://youtube.com/@SignalsMusicStudio'},
+    {name:'Jazz Guitar Lessons (NYC)',sub:'Practical jazz guitar — real ii-V-I practice, real players',icon:'🎷',level:'Intermediate',focus:'Jazz guitar specifically',url:'https://youtube.com/@jazzguitarlessons'},
+    {name:'Tom Misch (official)',sub:'Watch him compose & perform — absorb the vibe directly',icon:'🌙',level:'Inspiration',focus:'Neo-soul performance',url:'https://youtube.com/@TomMisch'},
+    {name:'jazzguitarwithandy',sub:'UK jazz guitarist — clear lessons, real jazz application',icon:'🇬🇧',level:'Beginner–Inter',focus:'Jazz guitar fundamentals',url:'https://youtube.com/@jazzguitarwithandy'},
+  ],
+  books:[
+    {name:'The Jazz Theory Book',sub:'Mark Levine — The bible of jazz theory. 522 pages of essential concepts from scales to reharmonization.',icon:'📖',level:'Intermediate',tag:'Jazz Theory',url:'https://www.amazon.com/Jazz-Theory-Book-Mark-Levine/dp/1883217040'},
+    {name:'The Real Book Vol. 1',sub:'Hal Leonard — 400 jazz standards. The working musician\'s cheat sheet. Learn heads & changes from the source.',icon:'📚',level:'All levels',tag:'Jazz Standards',url:'https://www.halleonard.com'},
+    {name:'Neo-Soul Guitar',sub:'Mark Lettieri (Snarky Puppy) — A complete guide to neo-soul technique: R&B, gospel, soul, jazz fusion.',icon:'🎸',level:'Intermediate',tag:'Neo Soul',url:'https://www.fundamental-changes.com/book/neo-soul-guitar-book/'},
+    {name:'NeoSoul Jazz Guitar Soloing',sub:'Mark Whitfield — 6 neo-soul tracks, bebop influence, chromatic passing tones. One-on-one with a NeoSoul icon.',icon:'🎵',level:'Intermediate+',tag:'Neo Soul + Jazz',url:'https://www.fundamental-changes.com/book/neosoul-jazz-guitar-soloing/'},
+    {name:'Voice Leading for Guitar',sub:'John Thomas — The most practical guide to smooth chord transitions. Essential for neo-soul and jazz comping.',icon:'📐',level:'Intermediate',tag:'Voice Leading',url:'https://www.amazon.com'},
+    {name:'The Joe Pass Guitar Method',sub:'From the master of chord-melody jazz guitar. Learn to make your guitar sound like a full band solo.',icon:'🎩',level:'Advanced',tag:'Jazz Guitar',url:'https://www.amazon.com'},
+    {name:'Effortless Mastery',sub:'Kenny Werner — The mental & spiritual approach to becoming a musician. Every musician should read this.',icon:'🧘',level:'All levels',tag:'Mindset',url:'https://www.amazon.com'},
+    {name:'Hal Leonard Jazz Guitar Method',sub:'Jeff Schroedl — Step-by-step with 40 jazz classics. Good structured approach with audio tracks.',icon:'📗',level:'Beginner–Inter',tag:'Jazz Guitar',url:'https://www.amazon.com/Jazz-Guitar-Method-Step-Step/dp/0634001442'},
+  ],
+  guitars:[
+    {name:'Gibson ES-335',sub:'The semi-hollow body standard. Warm, jazzy, versatile. Used by Grant Green, Larry Carlton, Chuck Berry.',icon:'🟤',level:'Pro choice',tag:'Semi-hollow',url:'https://www.gibson.com'},
+    {name:'Fender Stratocaster',sub:'Tom Misch\'s go-to. Single coils give that bright, glassy neo-soul tone. Incredibly versatile.',icon:'⚡',level:'All levels',tag:'Neo Soul / R&B',url:'https://www.fender.com'},
+    {name:'Gibson L5 CES',sub:'The jazz guitar. Wes Montgomery, Joe Pass. Deep, dark, round tone. A dream instrument.',icon:'🎻',level:'Advanced',tag:'Full jazz',url:'https://www.gibson.com'},
+    {name:'Ibanez AS93',sub:'Budget semi-hollow that punches way above its price. Great for jazz and neo-soul without breaking the bank.',icon:'💰',level:'Budget option',tag:'Semi-hollow',url:'https://www.ibanez.com'},
+    {name:'Fender Telecaster',sub:'Daniel Caesar\'s tool. Country-jazz roots, twangy + warm. Nashville-style for soul-influenced playing.',icon:'🌾',level:'All levels',tag:'R&B / Neo Soul',url:'https://www.fender.com'},
+    {name:'Yamaha Revstar RSS02T',sub:'Modern semi-hollow, excellent playability, boutique-level sound at mid price. Great for neo-soul textures.',icon:'🔵',level:'Mid budget',tag:'Modern jazz',url:'https://usa.yamaha.com'},
+  ],
+};
+
+const JOURNAL_INIT=[
+  {id:1,date:'2025-06-12',title:'Discovering Suspended Chords',body:'Today I stumbled upon how Fmaj7sus2 sounds when you let it ring over a bass note. The ambiguity is stunning — it sounds like floating. I want to build an entire piece around that one feeling.',tags:['harmony','suspended','neo-soul']},
+  {id:2,date:'2025-06-10',title:'Voice Leading Revelation',body:'Practiced voice leading between maj7 and m7 chords for 30 minutes. When you move just one note at a time, the progressions feel inevitable — like water flowing. This is the secret to emotional harmony.',tags:['voice leading','jazz','practice']},
+];
+
+// ── Ring component ──────────────────────────────────────────────
+function Ring({pct,size=88,stroke=7,color='#8b5cf6'}){
+  const r=(size-stroke*2)/2;
+  const circ=2*Math.PI*r;
+  const off=circ*(1-Math.min(pct,100)/100);
+  return h('div',{className:'ring-wrap',style:{width:size,height:size}},
+    h('svg',{width:size,height:size,style:{transform:'rotate(-90deg)'}},
+      h('circle',{cx:size/2,cy:size/2,r,fill:'none',stroke:'rgba(255,255,255,0.05)',strokeWidth:stroke}),
+      h('circle',{cx:size/2,cy:size/2,r,fill:'none',stroke:color,strokeWidth:stroke,strokeDasharray:circ,strokeDashoffset:off,strokeLinecap:'round',style:{transition:'stroke-dashoffset 0.9s ease'}})
+    ),
+    h('div',{className:'ring-center'},
+      h('div',{className:'ring-pct'},pct+'%'),
+      h('div',{className:'ring-lbl'},'DONE')
+    )
+  );
+}
+
+// ── Dashboard ──────────────────────────────────────────────────
+function Dashboard({checks,setChecks,streak,xp,phaseDone}){
+  const dailyPct=Math.round((checks.filter(Boolean).length/5)*100);
+  const totalDone=Object.values(phaseDone).reduce((a,v)=>a+(v||[]).length,0);
+  const totalTasks=PHASES.reduce((a,p)=>a+p.tasks.length,0);
+  const overallPct=Math.round((totalDone/totalTasks)*100);
+  const days=['M','T','W','T','F','S','T'];
+  const wk=[40,55,30,70,50,85,dailyPct];
+  const checkLabels=['Ear Training','Chord Practice','Improvisation','Song Analysis','Recording Session'];
+  return h('div',{className:'page'},
+    h('div',{className:'page-header'},
+      h('div',{className:'page-title'},'Good evening ✦'),
+      h('div',{className:'page-sub'},'Your jazz journey continues. Every note is progress.')
+    ),
+    h('div',{className:'g4',style:{marginBottom:20}},
+      h('div',{className:'card card-sm'},h('div',{className:'stat-label'},'Practice Streak'),h('div',{className:'stat-val'},streak+'🔥'),h('div',{className:'stat-sub'},'days running')),
+      h('div',{className:'card card-sm'},h('div',{className:'stat-label'},'Total XP'),h('div',{className:'stat-val'},xp.toLocaleString()),h('div',{className:'stat-sub'},'points earned')),
+      h('div',{className:'card card-sm'},h('div',{className:'stat-label'},'Overall Progress'),h('div',{className:'stat-val'},overallPct+'%'),h('div',{className:'stat-sub'},totalDone+' / '+totalTasks+' tasks')),
+      h('div',{className:'card card-sm'},h('div',{className:'stat-label'},'Current Phase'),h('div',{className:'stat-val'},'2'),h('div',{className:'stat-sub'},'Chord Vocabulary'))
+    ),
+    h('div',{className:'g2',style:{marginBottom:20}},
+      h('div',{className:'card'},
+        h('div',{className:'flex ac jb mb12'},
+          h('div',{className:'section-title',style:{marginBottom:0}},"Today's Checklist"),
+          h('span',{className:'badge bp'},dailyPct+'% done')
+        ),
+        h('div',{className:'flex ac gap16',style:{marginTop:14}},
+          h(Ring,{pct:dailyPct}),
+          h('div',{style:{flex:1}},
+            checkLabels.map((t,i)=>h('div',{key:i,className:'check-row',onClick:()=>setChecks(c=>{const n=[...c];n[i]=!n[i];return n})},
+              h('div',{className:'cb'+(checks[i]?' on':'')},checks[i]&&h('i',{className:'ti ti-check',style:{fontSize:10,color:'#fff'}})),
+              h('div',{className:'cb-txt'+(checks[i]?' on':'')},t)
+            ))
+          )
+        )
+      ),
+      h('div',{className:'flex fc gap12'},
+        h('div',{className:'tip-card'},
+          h('div',{className:'tip-lbl'},h('i',{className:'ti ti-sparkles',style:{fontSize:15}}),'Practice Tip'),
+          h('div',{className:'tip-txt'},'Today: practice rootless voicings. Cmaj9 = E–B–D on strings 4–3–2. Drop the root and notice how the chord floats — that\'s the neo-soul secret.')
+        ),
+        h('div',{className:'card'},
+          h('div',{className:'section-title'},'Weekly Activity'),
+          h('div',{className:'week-bars',style:{marginTop:8}},
+            wk.map((v,i)=>h('div',{key:i,className:'wbar-wrap'},
+              h('div',{className:'wbar',style:{height:v*0.8+'px',background:v===dailyPct?'rgba(139,92,246,0.5)':'rgba(139,92,246,0.25)'}}),
+              h('div',{className:'wbar-lbl'},days[i])
+            ))
+          )
+        )
+      )
+    ),
+    h('div',{className:'section-title'},'Roadmap Overview'),
+    h('div',{className:'g3'},
+      PHASES.slice(0,6).map(ph=>{
+        const done=(phaseDone['p'+ph.id]||[]).length;
+        const pct=Math.round((done/ph.tasks.length)*100);
+        return h('div',{key:ph.id,className:'card card-sm'},
+          h('div',{className:'flex ac jb mb8'},
+            h('div',{style:{fontSize:12.5,fontWeight:500,color:'#e2e8f0'}},'Phase '+ph.id),
+            h('span',{style:{fontSize:11,color:ph.color,fontWeight:600}},pct+'%')
+          ),
+          h('div',{style:{fontSize:12,color:'#64748b',marginBottom:8}},ph.name),
+          h('div',{className:'prog'},h('div',{className:'prog-fill',style:{width:pct+'%',background:ph.color}}))
+        );
+      })
+    )
+  );
+}
+
+// ── Roadmap ───────────────────────────────────────────────────
+function Roadmap({phaseDone,setPhaseDone}){
+  const [open,setOpen]=useState({1:true});
+  const toggle=id=>setOpen(o=>({...o,[id]:!o[id]}));
+  const toggleTask=(pid,ti)=>setPhaseDone(p=>{
+    const k='p'+pid,cur=p[k]||[];
+    return{...p,[k]:cur.includes(ti)?cur.filter(x=>x!==ti):[...cur,ti]};
+  });
+  return h('div',{className:'page'},
+    h('div',{className:'page-header'},h('div',{className:'page-title'},'Learning Roadmap'),h('div',{className:'page-sub'},'7 phases to mastery. One task at a time.')),
+    PHASES.map((ph,pi)=>{
+      const done=phaseDone['p'+ph.id]||[];
+      const pct=Math.round((done.length/ph.tasks.length)*100);
+      const isOpen=open[ph.id];
+      return h('div',{key:ph.id,className:'phase'},
+        h('div',{className:'phase-head',onClick:()=>toggle(ph.id)},
+          h('div',{className:'phase-num',style:{background:ph.color+'20',color:ph.color}},ph.id),
+          h('div',{className:'phase-name'},ph.name),
+          h('span',{style:{fontSize:12,color:ph.color,fontWeight:600,marginRight:6}},pct+'%'),
+          h('span',{style:{fontSize:12,color:'#475569'}},done.length+'/'+ph.tasks.length),
+          h('i',{className:'ti ti-chevron-'+(isOpen?'up':'down'),style:{fontSize:15,color:'#475569',marginLeft:8}})
+        ),
+        h('div',{style:{padding:'0 18px 6px'}},
+          h('div',{className:'prog'},h('div',{className:'prog-fill',style:{width:pct+'%',background:ph.color}}))
+        ),
+        isOpen&&h('div',{className:'phase-body'},
+          h('div',{style:{height:8}}),
+          ph.tasks.map((t,ti)=>{
+            const isDone=done.includes(ti);
+            return h('div',{key:ti,className:'task',onClick:()=>toggleTask(ph.id,ti)},
+              h('div',{className:'tcb'+(isDone?' on':''),style:isDone?{background:ph.color,borderColor:ph.color}:{}},
+                isDone&&h('i',{className:'ti ti-check',style:{fontSize:9,color:'#fff'}})
+              ),
+              h('div',{className:'tlbl'+(isDone?' on':'')},t)
+            );
+          })
+        )
+      );
+    })
+  );
+}
+
+// ── Chord Vault ───────────────────────────────────────────────
+function ChordVault(){
+  // Normalize chords from storage — prog must always be an array
+  const [chords,setChords]=useState(()=>{
+    const raw=LS('chords',CHORDS);
+    return raw.map(c=>({...c,prog:normProg(c.prog)}));
+  });
+  const [search,setSearch]=useState('');
+  const [mood,setMood]=useState('All');
+  const [expanded,setExpanded]=useState(null);
+  useEffect(()=>SS('chords',chords),[chords]);
+  const moods=['All','Dreamy','Emotional','Jazz','Warm','Sunny','Sad','Uplifting','Introspective','Sophisticated','Meditative','Bluesy'];
+  const styles=['All','neo-soul','jazz','shoegaze','rnb','ambient'];
+  const [styleF,setStyleF]=useState('All');
+  const filtered=chords.filter(c=>{
+    const s=search.toLowerCase();
+    const progStr=normProg(c.prog).join(' ');
+    const ms=c.name.toLowerCase().includes(s)||c.artist.toLowerCase().includes(s)||progStr.toLowerCase().includes(s);
+    const mf=mood==='All'||c.mood===mood;
+    const sf=styleF==='All'||c.style===styleF;
+    return ms&&mf&&sf;
+  });
+  const toggleFav=id=>setChords(cs=>cs.map(c=>c.id===id?{...c,fav:!c.fav}:c));
+  const moodColors={Dreamy:'#a78bfa',Emotional:'#f43f5e',Jazz:'#22d3ee',Warm:'#f59e0b',Sunny:'#fbbf24',Sad:'#6366f1',Uplifting:'#10b981',Introspective:'#8b5cf6',Sophisticated:'#06b6d4',Meditative:'#64748b',Bluesy:'#3b82f6'};
+  return h('div',{className:'page'},
+    h('div',{className:'page-header'},h('div',{className:'page-title'},'Chord Vault'),h('div',{className:'page-sub'},'Accurate progressions with real theory explanations.')),
+    h('div',{className:'input-wrap mb12'},
+      h('i',{className:'ti ti-search input-icon'}),
+      h('input',{type:'text',className:'input-has-icon',placeholder:'Search chords, artists, moods...',value:search,onChange:e=>setSearch(e.target.value)})
+    ),
+    h('div',{className:'mood-row'},
+      styles.map(s=>h('button',{key:s,className:'mood-btn'+(styleF===s?' active':''),onClick:()=>setStyleF(s)},s==='All'?'All Styles':s))
+    ),
+    h('div',{className:'mood-row'},
+      ['All',...Object.keys(moodColors)].map(m=>h('button',{key:m,className:'mood-btn'+(mood===m?' active':''),onClick:()=>setMood(m)},m))
+    ),
+    h('div',{className:'g3'},
+      filtered.map(c=>{
+        const mc=moodColors[c.mood]||'#8b5cf6';
+        const isExp=expanded===c.id;
+        return h('div',{key:c.id,className:'chord-card',style:{'--cc':mc},onClick:()=>setExpanded(isExp?null:c.id)},
+          h('div',{style:{position:'absolute',top:0,left:0,right:0,height:'2px',borderRadius:'var(--r2) var(--r2) 0 0',background:mc}}),
+          h('div',{className:'fav-btn'+(c.fav?' on':''),onClick:ev=>{ev.stopPropagation();toggleFav(c.id)}},c.fav?'♥':'♡'),
+          h('div',{className:'chord-name'},c.name),
+          h('div',{className:'chord-artist',style:{color:mc,opacity:0.8}},c.artist),
+          h('div',{className:'chord-prog'},normProg(c.prog).join(' → ')),
+          h('div',{className:'flex gap6 mb8'},
+            h('span',{className:'badge',style:{background:mc+'18',color:mc,border:'1px solid '+mc+'30'}},c.mood),
+            h('span',{className:'badge bb'},c.style)
+          ),
+          isExp&&h('div',{className:'chord-theory'},
+            h('div',{style:{fontWeight:600,color:'#c4b5fd',marginBottom:4,fontSize:11,letterSpacing:'1px',textTransform:'uppercase'}},'Theory'),
+            c.theory
+          )
+        );
+      })
+    ),
+    filtered.length===0&&h('div',{style:{textAlign:'center',color:'#475569',padding:'40px 0'}},'No progressions found. Try a different filter.')
+  );
+}
+
+// ── Practice ─────────────────────────────────────────────────
+function Practice({streak,setStreak,xp,setXp}){
+  const [secs,setSecs]=useState(25*60);
+  const [running,setRunning]=useState(false);
+  const [mode,setMode]=useState('focus');
+  const [sessions,setSessions]=useState(LS('sessions',[]));
+  const [note,setNote]=useState('');
+  const ref=useRef(null);
+  useEffect(()=>{
+    if(running){
+      ref.current=setInterval(()=>setSecs(s=>{
+        if(s<=1){
+          clearInterval(ref.current);setRunning(false);
+          if(mode==='focus'){
+            setXp(x=>x+50);
+            const n={date:new Date().toLocaleDateString('en-GB'),note:note||'Practice session',mins:25};
+            setSessions(prev=>{const ns=[n,...prev.slice(0,9)];SS('sessions',ns);return ns});
+          }
+          return mode==='focus'?5*60:25*60;
+        }
+        return s-1;
+      }),1000);
+    } else clearInterval(ref.current);
+    return()=>clearInterval(ref.current);
+  },[running,mode,note]);
+  const mins=String(Math.floor(secs/60)).padStart(2,'0');
+  const sec2=String(secs%60).padStart(2,'0');
+  const total=mode==='focus'?25*60:5*60;
+  const pct=Math.round(((total-secs)/total)*100);
+  const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const wH=[42,38,55,60,35,70,Math.min(pct,100)];
+  return h('div',{className:'page'},
+    h('div',{className:'page-header'},h('div',{className:'page-title'},'Practice Studio'),h('div',{className:'page-sub'},'Deep work builds deep skill. One pomodoro at a time.')),
+    h('div',{className:'g2'},
+      h('div',{className:'card',style:{textAlign:'center'}},
+        h('div',{className:'flex gap8 mb20',style:{justifyContent:'center'}},
+          h('button',{className:'btn btn-g'+(mode==='focus'?' btn-p':''),onClick:()=>{setMode('focus');setSecs(25*60);setRunning(false)}},'Focus 25m'),
+          h('button',{className:'btn btn-g'+(mode==='break'?' btn-p':''),onClick:()=>{setMode('break');setSecs(5*60);setRunning(false)}},'Break 5m')
+        ),
+        h(Ring,{pct,size:150,stroke:9,color:mode==='focus'?'#8b5cf6':'#22d3ee'}),
+        h('div',{className:'timer-big',style:{marginTop:18}},mins+':'+sec2),
+        h('div',{style:{fontSize:13,color:'#475569',marginTop:6}},mode==='focus'?'Deep practice — stay focused':'Rest — let it sink in'),
+        h('div',{className:'flex gap8 mt16',style:{justifyContent:'center'}},
+          h('button',{className:'btn btn-p',onClick:()=>setRunning(r=>!r)},h('i',{className:'ti ti-player-'+(running?'pause':'play')}),running?'Pause':'Start'),
+          h('button',{className:'btn btn-g',onClick:()=>{setRunning(false);setSecs(mode==='focus'?25*60:5*60)}},h('i',{className:'ti ti-refresh'}),'Reset')
+        )
+      ),
+      h('div',{className:'flex fc gap12'},
+        h('div',{className:'card'},
+          h('div',{className:'section-title'},'Session Note'),
+          h('textarea',{placeholder:'What are you practicing today? Be specific.',style:{minHeight:90},value:note,onChange:e=>setNote(e.target.value)})
+        ),
+        h('div',{className:'card'},
+          h('div',{className:'section-title'},'This Week'),
+          h('div',{className:'week-bars'},
+            wH.map((v,i)=>h('div',{key:i,className:'wbar-wrap'},
+              h('div',{className:'wbar',style:{height:v+'px',background:'rgba(139,92,246,0.3)'}}),
+              h('div',{className:'wbar-lbl'},days[i].charAt(0))
+            ))
+          )
+        ),
+        h('div',{className:'card'},
+          h('div',{className:'section-title'},'Recent Sessions'),
+          sessions.length===0
+            ?h('div',{style:{fontSize:13,color:'#475569'}},'Complete your first session to see history.')
+            :sessions.slice(0,5).map((s,i)=>
+              h('div',{key:i,style:{fontSize:13,color:'#94a3b8',padding:'6px 0',borderBottom:'1px solid rgba(255,255,255,0.04)'}},
+                h('span',{style:{color:'#475569',marginRight:8,fontFamily:'var(--mono)',fontSize:11}},s.date),
+                s.note,' — ',h('span',{style:{color:'#a78bfa'}},s.mins+'m +50xp')
+              )
+            )
+        )
+      )
+    )
+  );
+}
+
+// ── Song Study ────────────────────────────────────────────────
+function SongStudy(){
+  const [songs,setSongs]=useState(LS('songs',SONGS));
+  const [adding,setAdding]=useState(false);
+  const [ns,setNs]=useState({title:'',artist:'',key:'',chords:'',analysis:'',notes:'',learned:false});
+  useEffect(()=>SS('songs',songs),[songs]);
+  const save=()=>{
+    if(!ns.title)return;
+    setSongs(s=>[{...ns,id:Date.now()},...s]);
+    setAdding(false);setNs({title:'',artist:'',key:'',chords:'',analysis:'',notes:'',learned:false});
+  };
+  return h('div',{className:'page'},
+    h('div',{className:'flex ac jb mb16'},
+      h('div',null,h('div',{className:'page-title'},'Song Study'),h('div',{className:'page-sub'},'Deep harmonic analysis of songs that shaped you.')),
+      h('button',{className:'btn btn-p',onClick:()=>setAdding(a=>!a)},h('i',{className:'ti ti-plus'}),'Add Song')
+    ),
+    adding&&h('div',{className:'card mb16'},
+      h('div',{className:'section-title'},'New Song'),
+      h('div',{className:'g2',style:{gap:10,marginBottom:10}},
+        h('input',{type:'text',placeholder:'Song title',value:ns.title,onChange:e=>setNs(s=>({...s,title:e.target.value}))}),
+        h('input',{type:'text',placeholder:'Artist',value:ns.artist,onChange:e=>setNs(s=>({...s,artist:e.target.value}))})
+      ),
+      h('div',{className:'g2',style:{gap:10,marginBottom:10}},
+        h('input',{type:'text',placeholder:'Key (e.g. G major)',value:ns.key,onChange:e=>setNs(s=>({...s,key:e.target.value}))}),
+        h('input',{type:'text',placeholder:'Chord progression',value:ns.chords,onChange:e=>setNs(s=>({...s,chords:e.target.value}))})
+      ),
+      h('textarea',{placeholder:'Harmonic analysis...',style:{minHeight:70,marginBottom:10},value:ns.analysis,onChange:e=>setNs(s=>({...s,analysis:e.target.value}))}),
+      h('textarea',{placeholder:'Ear training notes, techniques to steal...',style:{minHeight:60,marginBottom:10},value:ns.notes,onChange:e=>setNs(s=>({...s,notes:e.target.value}))}),
+      h('div',{className:'flex ac gap8 mb12'},
+        h('div',{className:'check-row',onClick:()=>setNs(s=>({...s,learned:!s.learned})),style:{padding:'4px 0',border:'none'}},
+          h('div',{className:'cb'+(ns.learned?' on':'')},ns.learned&&h('i',{className:'ti ti-check',style:{fontSize:10,color:'#fff'}})),
+          h('div',{className:'cb-txt'},'Learned by ear')
+        )
+      ),
+      h('button',{className:'btn btn-p',onClick:save},'Save Song')
+    ),
+    songs.map(s=>
+      h('div',{key:s.id,className:'song-card'},
+        h('div',{className:'flex ac jb'},
+          h('div',null,h('div',{className:'song-title'},s.title),h('div',{className:'song-artist'},s.artist)),
+          h('div',{className:'flex gap8'},
+            s.key&&h('span',{className:'badge bc'},h('i',{className:'ti ti-music',style:{fontSize:11}}),s.key),
+            s.learned?h('span',{className:'badge bg_'},h('i',{className:'ti ti-ear',style:{fontSize:11}}),'By ear'):h('span',{className:'badge ba'},'Studying')
+          )
+        ),
+        s.chords&&h('div',{className:'s-section'},h('div',{className:'s-label'},'Progression'),h('div',{className:'prog-mono'},s.chords)),
+        s.analysis&&h('div',{className:'s-section'},h('div',{className:'s-label'},'Analysis'),h('div',{className:'s-val'},s.analysis)),
+        s.notes&&h('div',{className:'s-section'},h('div',{className:'s-label'},'Ear Training Notes'),h('div',{className:'s-val'},s.notes))
+      )
+    )
+  );
+}
+
+// ── AI Coach (real Anthropic API) ─────────────────────────────
+function AICoach(){
+  const [msgs,setMsgs]=useState([{role:'ai',text:'Hey! I\'m your Jazz Journey AI Coach — powered by Claude. Ask me anything about jazz harmony, neo-soul chords, improvisation, or music theory. I give real, accurate answers.\n\nTry one of the prompts below or ask your own question.'}]);
+  const [input,setInput]=useState('');
+  const [loading,setLoading]=useState(false);
+  const [apiKey,setApiKey]=useState(LS('apiKey',''));
+  const [keyInput,setKeyInput]=useState('');
+  const [showKey,setShowKey]=useState(false);
+  const msgsRef=useRef(null);
+  const prompts=[
+    'Explain rootless voicings for neo-soul guitar',
+    'Give me a Frank Ocean style chord progression in F',
+    'How do I practice voice leading between ii–V–I?',
+    'What makes Tom Misch\'s harmony sound so dreamy?',
+    'Explain tritone substitution with an example',
+    'Give me 3 exercises for chord tone soloing',
+    'What\'s the difference between Dorian and Aeolian?',
+    'How do I get a neo-soul guitar tone?',
+  ];
+  useEffect(()=>{if(msgsRef.current)msgsRef.current.scrollTop=msgsRef.current.scrollHeight},[msgs,loading]);
+  const saveKey=()=>{SS('apiKey',keyInput);setApiKey(keyInput);setKeyInput('');setShowKey(false)};
+  const send=async(text)=>{
+    const t=(text||input).trim();
+    if(!t)return;
+    if(!apiKey){setMsgs(m=>[...m,{role:'user',text:t},{role:'ai',text:'⚠️ Please add your Anthropic API key above to enable real AI responses. Get one free at console.anthropic.com'}]);setInput('');return;}
+    setMsgs(m=>[...m,{role:'user',text:t}]);
+    setInput('');setLoading(true);
+    try{
+      const history=msgs.filter(m=>m.role!=='ai'||m.text.includes('Hey!')?false:true).slice(-8).map(m=>({role:m.role==='ai'?'assistant':'user',content:m.text}));
+      const res=await fetch('https://api.anthropic.com/v1/messages',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+        body:JSON.stringify({
+          model:'claude-sonnet-4-20250514',
+          max_tokens:800,
+          system:`You are an expert Jazz Journey AI Coach — specializing in jazz guitar, neo-soul harmony, R&B composition, and music theory for intermediate guitarists. 
+
+Key guidelines:
+- Give ACCURATE, specific music theory. Name actual chords (e.g. Cmaj9 = C E G B D), explain WHY things work.
+- Reference real artists when relevant: Frank Ocean, Daniel Caesar, Tom Misch, Wes Montgomery, Grant Green, Bill Evans, Miles Davis.
+- For chord progressions, always include Roman numeral analysis and note the intervals that create the emotion.
+- For technique questions, give step-by-step practice instructions with specific fret positions when helpful.
+- Keep answers focused and practical. The user is intermediate (knows basic chords, learning jazz/neo-soul).
+- Use ** for bold text on key terms. Use backtick formatting for chord names.
+- Be warm, encouraging, and passionate about music.`,
+          messages:[...history,{role:'user',content:t}]
+        })
+      });
+      const data=await res.json();
+      if(data.error)throw new Error(data.error.message);
+      const reply=data.content.map(b=>b.text||'').join('');
+      setMsgs(m=>[...m,{role:'ai',text:reply}]);
+    }catch(err){
+      setMsgs(m=>[...m,{role:'ai',text:'Error: '+err.message+'. Check your API key and try again.'}]);
+    }
+    setLoading(false);
+  };
+  const formatMsg=txt=>{
+    const parts=txt.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+    return parts.map((p,i)=>{
+      if(p.startsWith('**')&&p.endsWith('**'))return h('strong',{key:i},p.slice(2,-2));
+      if(p.startsWith('`')&&p.endsWith('`'))return h('code',{key:i},p.slice(1,-1));
+      return p;
+    });
+  };
+  return h('div',{className:'page'},
+    h('div',{className:'page-header'},h('div',{className:'page-title'},'AI Coach'),h('div',{className:'page-sub'},'Real answers powered by Claude AI. Accurate jazz theory, every time.')),
+    !apiKey&&h('div',{className:'api-setup'},
+      h('div',{className:'api-title'},h('i',{className:'ti ti-key',style:{fontSize:15}}),'Connect Claude AI (Free to start)'),
+      h('div',{className:'api-body'},'Add your Anthropic API key to get real, accurate AI coaching. Get a free key at ',h('a',{href:'https://console.anthropic.com',style:{color:'#a78bfa'}},'console.anthropic.com'),'. Your key is stored locally and never shared.'),
+      h('div',{className:'api-row'},
+        h('input',{type:'password',placeholder:'sk-ant-...',value:keyInput,onChange:e=>setKeyInput(e.target.value),style:{flex:1}}),
+        h('button',{className:'btn btn-p',onClick:saveKey},'Save Key')
+      )
+    ),
+    apiKey&&h('div',{style:{marginBottom:12,display:'flex',alignItems:'center',gap:8}},
+      h('span',{className:'badge bg_'},h('i',{className:'ti ti-check',style:{fontSize:11}}),'AI Connected'),
+      h('span',{className:'badge br',style:{cursor:'pointer'},onClick:()=>{SS('apiKey','');setApiKey('')}},'Remove Key')
+    ),
+    h('div',{className:'card'},
+      h('div',{className:'chat-area',ref:msgsRef},
+        msgs.map((m,i)=>h('div',{key:i,className:'msg '+(m.role==='ai'?'msg-a':'msg-u')},
+          m.role==='ai'?formatMsg(m.text):m.text
+        )),
+        loading&&h('div',{className:'msg msg-a'},h('div',{className:'typing'},h('div',{className:'dot'}),h('div',{className:'dot'}),h('div',{className:'dot'})))
+      ),
+      h('div',{className:'chips mb12'},
+        prompts.slice(0,5).map(p=>h('div',{key:p,className:'chip',onClick:()=>send(p)},p))
+      ),
+      h('div',{className:'chat-input-row'},
+        h('input',{type:'text',className:'chat-input',placeholder:'Ask about chords, theory, improv, tone...',value:input,onChange:e=>setInput(e.target.value),onKeyDown:e=>e.key==='Enter'&&send()}),
+        h('button',{className:'btn btn-p',onClick:()=>send()},h('i',{className:'ti ti-send'}))
+      )
+    )
+  );
+}
+
+// ── Resources ─────────────────────────────────────────────────
+function Resources(){
+  const [tab,setTab]=useState('youtubers');
+  const tabs=[{id:'youtubers',label:'YouTubers',icon:'ti-brand-youtube'},{id:'books',label:'Books',icon:'ti-book'},{id:'guitars',label:'Guitars',icon:'ti-tools'}];
+  const data=RESOURCES[tab];
+  const tagBadge={
+    'Theory & culture':'bc','Harmony & production':'bp','Guitar technique':'ba',
+    'Composition & improv':'bg_','Chord & theory analysis':'bp','Jazz guitar specifically':'bc',
+    'Neo-soul performance':'br','Jazz guitar fundamentals':'ba',
+    'Jazz Theory':'bp','Jazz Standards':'ba','Neo Soul':'br','Neo Soul + Jazz':'bp',
+    'Voice Leading':'bc','Jazz Guitar':'ba','Mindset':'bg_',
+    'Semi-hollow':'ba','Neo Soul / R&B':'br','Full jazz':'bp','R&B / Neo Soul':'br','Modern jazz':'bc',
+  };
+  return h('div',{className:'page'},
+    h('div',{className:'page-header'},h('div',{className:'page-title'},'Resources'),h('div',{className:'page-sub'},'Curated YouTubers, books, and guitars for your journey.')),
+    h('div',{className:'res-tabs'},tabs.map(t=>h('button',{key:t.id,className:'res-tab'+(tab===t.id?' active':''),onClick:()=>setTab(t.id)},h('i',{className:'ti '+t.icon,style:{marginRight:5}}),t.label))),
+    h('div',{className:'g3'},
+      data.map((r,i)=>h('div',{key:i,className:'resource-card'},
+        h('div',{className:'resource-icon',style:{background:'rgba(139,92,246,0.12)'}},r.icon),
+        h('div',{className:'resource-name'},r.name),
+        h('div',{className:'resource-sub'},r.sub),
+        h('div',{className:'flex gap6 mb10'},
+          h('span',{className:'badge bp'},r.level),
+          h('span',{className:'badge '+(tagBadge[r.focus||r.tag]||'bc')},r.focus||r.tag)
+        ),
+        h('a',{className:'resource-link',href:r.url,target:'_blank',rel:'noopener'},
+          h('i',{className:'ti ti-external-link',style:{fontSize:13}}),'Visit',tab==='youtubers'?' Channel':tab==='books'?' on Amazon':' Website'
+        )
+      ))
+    )
+  );
+}
+
+// ── Journal ───────────────────────────────────────────────────
+function Journal(){
+  const [entries,setEntries]=useState(LS('journal',JOURNAL_INIT));
+  const [adding,setAdding]=useState(false);
+  const [ne,setNe]=useState({title:'',body:'',tags:''});
+  useEffect(()=>SS('journal',entries),[entries]);
+  const save=()=>{
+    if(!ne.title||!ne.body)return;
+    setEntries(e=>[{id:Date.now(),date:new Date().toISOString().split('T')[0],title:ne.title,body:ne.body,tags:ne.tags.split(',').map(t=>t.trim()).filter(Boolean)},...e]);
+    setAdding(false);setNe({title:'',body:'',tags:''});
+  };
+  const tagC=['bp','bc','bg_','br','ba'];
+  return h('div',{className:'page'},
+    h('div',{className:'flex ac jb mb16'},
+      h('div',null,h('div',{className:'page-title'},'Creative Journal'),h('div',{className:'page-sub'},'Ideas, lyrics, inspirations — all in one place.')),
+      h('button',{className:'btn btn-p',onClick:()=>setAdding(a=>!a)},h('i',{className:'ti ti-plus'}),'New Entry')
+    ),
+    adding&&h('div',{className:'card mb16'},
+      h('input',{type:'text',placeholder:'Entry title...',style:{marginBottom:10},value:ne.title,onChange:e=>setNe(n=>({...n,title:e.target.value}))}),
+      h('textarea',{placeholder:'Your thoughts, lyrics, ideas, chord concepts...',style:{minHeight:130,marginBottom:10},value:ne.body,onChange:e=>setNe(n=>({...n,body:e.target.value}))}),
+      h('input',{type:'text',placeholder:'Tags: neo-soul, harmony, lyric idea (comma separated)',style:{marginBottom:12},value:ne.tags,onChange:e=>setNe(n=>({...n,tags:e.target.value}))}),
+      h('button',{className:'btn btn-p',onClick:save},'Save Entry')
+    ),
+    entries.map(en=>
+      h('div',{key:en.id,className:'j-entry'},
+        h('div',{className:'j-date'},en.date),
+        h('div',{className:'j-title'},en.title),
+        h('div',{className:'j-body'},en.body),
+        h('div',{className:'j-tags'},en.tags.map((t,i)=>h('span',{key:t,className:'badge '+tagC[i%5]},t)))
+      )
+    )
+  );
+}
+
+// ── Fretboard ─────────────────────────────────────────────────
+const STRINGS=['e','B','G','D','A','E']; // high to low (display order)
+const STRING_NOTES=['E4','B3','G3','D3','A2','E2'];
+// Notes on each string at each fret (0=open, 1–15)
+const CHROMATIC=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const STRING_OPEN=[4,11,7,2,9,4]; // E4=4, B3=11, G3=7, D3=2, A2=9, E2=4 (index in CHROMATIC)
+function getNoteAtFret(strIdx,fret){
+  return CHROMATIC[(STRING_OPEN[strIdx]+fret)%12];
+}
+const NOTE_COLORS={
+  'C':'#f43f5e','C#':'#fb7185','D':'#f59e0b','D#':'#fbbf24',
+  'E':'#10b981','F':'#06b6d4','F#':'#22d3ee','G':'#3b82f6',
+  'G#':'#6366f1','A':'#8b5cf6','A#':'#a78bfa','B':'#e879f9'
+};
+const FRET_MARKERS=[3,5,7,9,12,15,17,19,21,24];
+const DOUBLE_DOTS=[12,24];
+
+const PRESET_SHAPES={
+  'Cmaj7':[[2,2],[2,3],[0,2],[0,2],[3,2],[0,2]],   // [fret, finger] per string e,B,G,D,A,E
+  'Am7':[[0,0],[1,1],[0,0],[2,2],[0,0],[0,0]],
+  'Dm9':[[1,1],[1,1],[2,2],[0,0],[0,0],[0,0]],
+  'G13':[[1,1],[0,0],[0,0],[0,0],[2,2],[3,3]],
+  'Fmaj7':[[1,1],[1,1],[2,2],[3,3],[3,3],[1,1]],
+  'Em9':[[0,0],[3,3],[0,0],[2,2],[2,2],[0,0]],
+};
+
+function Fretboard(){
+  // marked = {strIdx_fret: {color, label, note}}
+  const [marked,setMarked]=useState(LS('fretboard_marked',{}));
+  const [savedShapes,setSavedShapes]=useState(LS('fretboard_shapes',[]));
+  const [mode,setMode]=useState('mark'); // mark | scale | chord
+  const [activeColor,setActiveColor]=useState('#8b5cf6');
+  const [activeLabel,setActiveLabel]=useState('');
+  const [hovering,setHovering]=useState(null);
+  const [shapeName,setShapeName]=useState('');
+  const [showNoteNames,setShowNoteNames]=useState(true);
+  const [selectedScale,setSelectedScale]=useState('Major');
+  const [scaleRoot,setScaleRoot]=useState('C');
+  const [info,setInfo]=useState(null); // {note, string, fret}
+  const FRETS=25; // 0 to 24
+
+  useEffect(()=>SS('fretboard_marked',marked),[marked]);
+  useEffect(()=>SS('fretboard_shapes',savedShapes),[savedShapes]);
+
+  // Scale intervals
+  const SCALES={
+    'Major':[0,2,4,5,7,9,11],
+    'Natural Minor':[0,2,3,5,7,8,10],
+    'Dorian':[0,2,3,5,7,9,10],
+    'Mixolydian':[0,2,4,5,7,9,10],
+    'Lydian':[0,2,4,6,7,9,11],
+    'Phrygian':[0,1,3,5,7,8,10],
+    'Pentatonic Major':[0,2,4,7,9],
+    'Pentatonic Minor':[0,3,5,7,10],
+    'Blues':[0,3,5,6,7,10],
+    'Bebop Dominant':[0,2,4,5,7,9,10,11],
+    'Melodic Minor':[0,2,3,5,7,9,11],
+    'Harmonic Minor':[0,2,3,5,7,8,11],
+  };
+
+  const rootIdx=CHROMATIC.indexOf(scaleRoot);
+  const scaleNotes=(SCALES[selectedScale]||[]).map(i=>CHROMATIC[(rootIdx+i)%12]);
+
+  const isScaleNote=(strIdx,fret)=>{
+    if(mode!=='scale')return false;
+    return scaleNotes.includes(getNoteAtFret(strIdx,fret));
+  };
+  const isRoot=(strIdx,fret)=>mode==='scale'&&getNoteAtFret(strIdx,fret)===scaleRoot;
+
+  const handleDot=(strIdx,fret)=>{
+    if(mode==='scale')return;
+    const key=strIdx+'_'+fret;
+    const note=getNoteAtFret(strIdx,fret);
+    if(marked[key]){
+      const n={...marked};delete n[key];setMarked(n);
+      setInfo(null);
+    } else {
+      setMarked(m=>({...m,[key]:{color:activeColor,label:activeLabel||note,note}}));
+      setInfo({note,string:STRINGS[strIdx],fret,strIdx});
+    }
+  };
+
+  const clearAll=()=>{setMarked({});setInfo(null)};
+  const saveShape=()=>{
+    if(!shapeName.trim())return;
+    setSavedShapes(s=>[{id:Date.now(),name:shapeName,marked:{...marked}},...s]);
+    setShapeName('');
+  };
+  const loadShape=shape=>{setMarked({...shape.marked});setMode('mark')};
+  const deleteShape=id=>setSavedShapes(s=>s.filter(x=>x.id!==id));
+
+  const PALETTE=['#8b5cf6','#f43f5e','#22d3ee','#10b981','#f59e0b','#fb7185','#3b82f6','#e879f9','#f1f5f9'];
+
+  // Summary of marked notes
+  const markedNotes=[...new Set(Object.values(marked).map(m=>m.note))];
+
+  return h('div',{className:'page',style:{paddingBottom:60}},
+    // Header
+    h('div',{className:'page-header'},
+      h('div',{className:'page-title'},'Fretboard Explorer'),
+      h('div',{className:'page-sub'},'Click any dot to mark notes, visualize scales, and save chord shapes.')
+    ),
+
+    // Controls row
+    h('div',{className:'flex gap10 mb16',style:{flexWrap:'wrap',alignItems:'center'}},
+      // Mode buttons
+      h('div',{className:'flex gap6'},
+        ['mark','scale'].map(m=>h('button',{key:m,className:'btn '+(mode===m?'btn-p':'btn-g'),style:{textTransform:'capitalize'},onClick:()=>setMode(m)},
+          h('i',{className:'ti '+(m==='mark'?'ti-pencil':'ti-wave-sine')}),m==='mark'?'Mark Notes':'Scale Mode'
+        ))
+      ),
+      h('button',{className:'btn btn-g',onClick:()=>setShowNoteNames(n=>!n)},
+        h('i',{className:'ti ti-eye'}),showNoteNames?'Hide':'Show',' Note Names'
+      ),
+      h('button',{className:'btn btn-g',onClick:clearAll},h('i',{className:'ti ti-trash'}),'Clear All'),
+    ),
+
+    // Scale selector (shown in scale mode)
+    mode==='scale'&&h('div',{className:'card mb16'},
+      h('div',{className:'section-title mb8'},'Scale Settings'),
+      h('div',{className:'flex gap10',style:{flexWrap:'wrap',alignItems:'center'}},
+        h('div',null,
+          h('div',{style:{fontSize:11,color:'#475569',marginBottom:5}},'Root Note'),
+          h('div',{className:'flex gap4',style:{flexWrap:'wrap'}},
+            CHROMATIC.map(n=>h('button',{key:n,className:'btn btn-g btn-sm',
+              style:{background:scaleRoot===n?NOTE_COLORS[n]||'#8b5cf6':'',color:scaleRoot===n?'#fff':'',border:scaleRoot===n?'1px solid transparent':'',padding:'4px 10px',fontSize:11},
+              onClick:()=>setScaleRoot(n)},n))
+          )
+        ),
+        h('div',{style:{minWidth:200}},
+          h('div',{style:{fontSize:11,color:'#475569',marginBottom:5}},'Scale / Mode'),
+          h('select',{value:selectedScale,onChange:e=>setSelectedScale(e.target.value),style:{width:'100%'}},
+            Object.keys(SCALES).map(s=>h('option',{key:s,value:s},s))
+          )
+        )
+      ),
+      h('div',{style:{marginTop:10,fontSize:12.5,color:'#94a3b8'}},
+        h('span',{style:{color:'#a78bfa',fontWeight:600,marginRight:8}},scaleRoot+' '+selectedScale+':'),
+        scaleNotes.join('  –  ')
+      )
+    ),
+
+    // Color palette (mark mode)
+    mode==='mark'&&h('div',{className:'flex gap6 mb12',style:{alignItems:'center',flexWrap:'wrap'}},
+      h('span',{style:{fontSize:11,color:'#475569',marginRight:4}},'Color:'),
+      PALETTE.map(c=>h('div',{key:c,onClick:()=>setActiveColor(c),style:{
+        width:22,height:22,borderRadius:'50%',background:c,cursor:'pointer',
+        border:activeColor===c?'2px solid #fff':'2px solid transparent',
+        transition:'transform 0.1s',transform:activeColor===c?'scale(1.2)':'scale(1)'
+      }})),
+      h('span',{style:{fontSize:11,color:'#475569',margin:'0 6px'}},'Label:'),
+      h('input',{type:'text',placeholder:'e.g. R 3 5',value:activeLabel,onChange:e=>setActiveLabel(e.target.value),
+        style:{width:80,padding:'4px 8px',fontSize:12}})
+    ),
+
+    // ─── FRETBOARD ───────────────────────────────────────────────
+    h('div',{className:'card',style:{padding:'24px 20px',overflowX:'auto'}},
+      h('div',{style:{minWidth:900}},
+
+        // Fret number row
+        h('div',{style:{display:'flex',marginBottom:8,marginLeft:36}},
+          Array.from({length:FRETS},(_, fi)=>h('div',{key:fi,style:{
+            width: fi===0?52:56, minWidth: fi===0?52:56,
+            textAlign:'center',fontSize:11,
+            color:FRET_MARKERS.includes(fi)?'#a78bfa':'#334155',
+            fontFamily:'var(--mono)',fontWeight:FRET_MARKERS.includes(fi)?600:400
+          }},fi===0?'Open':fi)
+          )
+        ),
+
+        // Strings
+        STRINGS.map((strName,si)=>
+          h('div',{key:si,style:{display:'flex',alignItems:'center',marginBottom:0,position:'relative'}},
+
+            // String label
+            h('div',{style:{width:36,minWidth:36,textAlign:'right',paddingRight:10,fontSize:12,fontWeight:600,
+              color:'#94a3b8',fontFamily:'var(--mono)'}},strName),
+
+            // Frets
+            Array.from({length:FRETS},(_,fi)=>{
+              const key=si+'_'+fi;
+              const m=marked[key];
+              const note=getNoteAtFret(si,fi);
+              const inScale=isScaleNote(si,fi);
+              const isRt=isRoot(si,fi);
+              const isHov=hovering===key;
+              const isOpen=fi===0;
+
+              return h('div',{key:fi,
+                style:{
+                  width: isOpen?52:56, minWidth: isOpen?52:56,
+                  height:42, display:'flex',alignItems:'center',
+                  justifyContent:'center', position:'relative',
+                  borderRight: isOpen?'3px solid #334155':'1px solid rgba(255,255,255,0.06)',
+                  borderTop: si===0?'none':'none',
+                  cursor:'pointer',
+                  background: isHov?'rgba(139,92,246,0.06)':'transparent',
+                  transition:'background 0.1s',
+                },
+                onMouseEnter:()=>setHovering(key),
+                onMouseLeave:()=>setHovering(null),
+                onClick:()=>handleDot(si,fi),
+              },
+              // String line (not for open string column)
+              !isOpen&&h('div',{style:{
+                position:'absolute',left:0,right:0,top:'50%',
+                height: si===0||si===5?2:1,
+                background: si===0||si===5?'#64748b': si===1||si===4?'#475569':'#334155',
+                transform:'translateY(-50%)',
+                zIndex:0
+              }}),
+
+              // Dot marker
+              (m||inScale)&&h('div',{style:{
+                position:'relative',zIndex:2,
+                width:28,height:28,borderRadius:'50%',
+                background: m ? m.color : isRt ? '#f43f5e' : 'rgba(139,92,246,0.6)',
+                border: m ? '2px solid rgba(255,255,255,0.3)' : isRt?'2px solid #f43f5e':'2px solid rgba(139,92,246,0.4)',
+                display:'flex',alignItems:'center',justifyContent:'center',
+                boxShadow: m ? `0 0 12px ${m.color}60` : isRt?'0 0 10px #f43f5e60':'0 0 8px rgba(139,92,246,0.4)',
+                fontSize:9.5,fontWeight:700,color:'#fff',
+                fontFamily:'var(--mono)',lineHeight:1,textAlign:'center',
+                transition:'transform 0.1s',transform:isHov?'scale(1.15)':'scale(1)'
+              }},showNoteNames?(m?m.label:note):''),
+
+              // Hover ghost dot (empty fret)
+              !m&&!inScale&&isHov&&h('div',{style:{
+                position:'relative',zIndex:2,
+                width:24,height:24,borderRadius:'50%',
+                border:'1.5px dashed rgba(139,92,246,0.5)',
+                display:'flex',alignItems:'center',justifyContent:'center',
+                fontSize:9,color:'rgba(139,92,246,0.7)',fontFamily:'var(--mono)'
+              }},showNoteNames?note:''),
+              )
+            }),
+          )
+        ),
+
+        // Fret marker dots row
+        h('div',{style:{display:'flex',marginTop:10,marginLeft:36}},
+          Array.from({length:FRETS},(_,fi)=>h('div',{key:fi,style:{
+            width:fi===0?52:56,minWidth:fi===0?52:56,
+            display:'flex',justifyContent:'center',gap:4
+          }},
+            DOUBLE_DOTS.includes(fi)
+              ?[h('div',{key:'a',style:{width:7,height:7,borderRadius:'50%',background:'#334155'}}),
+                h('div',{key:'b',style:{width:7,height:7,borderRadius:'50%',background:'#334155'}})]
+              :FRET_MARKERS.includes(fi)
+                ?h('div',{style:{width:7,height:7,borderRadius:'50%',background:'#334155'}})
+                :null
+          ))
+        ),
+      )
+    ),
+
+    // Info panel when a note is marked
+    info&&h('div',{className:'card mt16',style:{borderColor:'rgba(139,92,246,0.3)',background:'rgba(139,92,246,0.06)'}},
+      h('div',{className:'flex ac gap16'},
+        h('div',{style:{width:46,height:46,borderRadius:'50%',background:NOTE_COLORS[info.note]||'#8b5cf6',
+          display:'flex',alignItems:'center',justifyContent:'center',fontSize:18,fontWeight:700,color:'#fff',
+          fontFamily:'var(--mono)',boxShadow:`0 0 20px ${NOTE_COLORS[info.note]||'#8b5cf6'}60`}},info.note),
+        h('div',null,
+          h('div',{style:{fontSize:16,fontWeight:600,color:'#f1f5f9'}},'Note: '+info.note),
+          h('div',{style:{fontSize:13,color:'#94a3b8',marginTop:3}},info.string+' string  ·  fret '+info.fret+
+            (info.fret===0?' (open)':''))
+        ),
+        h('div',{style:{marginLeft:'auto',fontSize:12,color:'#64748b',maxWidth:260,lineHeight:1.6}},
+          'String '+info.string+(info.fret===0?' played open':' fretted at position '+info.fret)+'. Note: '+info.note+'.'
+        )
+      )
+    ),
+
+    // Marked notes summary
+    mode==='mark'&&markedNotes.length>0&&h('div',{className:'card mt12'},
+      h('div',{className:'flex ac jb mb8'},
+        h('div',{className:'section-title',style:{marginBottom:0}},'Marked Notes'),
+        h('div',{className:'flex gap8 ac'},
+          h('input',{type:'text',placeholder:'Shape name...',value:shapeName,onChange:e=>setShapeName(e.target.value),style:{width:160,padding:'5px 10px',fontSize:12}}),
+          h('button',{className:'btn btn-p btn-sm',onClick:saveShape},h('i',{className:'ti ti-device-floppy'}),'Save Shape')
+        )
+      ),
+      h('div',{className:'flex gap6',style:{flexWrap:'wrap'}},
+        markedNotes.map(n=>h('span',{key:n,className:'badge',style:{background:(NOTE_COLORS[n]||'#8b5cf6')+'25',
+          color:NOTE_COLORS[n]||'#8b5cf6',border:'1px solid '+(NOTE_COLORS[n]||'#8b5cf6')+'40',
+          fontFamily:'var(--mono)',fontSize:12,padding:'4px 12px'}},n))
+      )
+    ),
+
+    // Saved shapes
+    savedShapes.length>0&&h('div',{className:'mt20'},
+      h('div',{className:'section-title'},'Saved Shapes'),
+      h('div',{style:{display:'flex',gap:10,flexWrap:'wrap'}},
+        savedShapes.map(s=>h('div',{key:s.id,className:'card card-sm',style:{cursor:'default',minWidth:140}},
+          h('div',{style:{fontSize:13.5,fontWeight:600,color:'#f1f5f9',marginBottom:8}},s.name),
+          h('div',{style:{fontSize:11,color:'#475569',marginBottom:10}},Object.keys(s.marked).length+' notes marked'),
+          h('div',{className:'flex gap6'},
+            h('button',{className:'btn btn-g btn-sm',onClick:()=>loadShape(s)},h('i',{className:'ti ti-download',style:{fontSize:12}}),'Load'),
+            h('button',{className:'btn btn-sm',style:{background:'rgba(244,63,94,0.1)',color:'#f43f5e',border:'1px solid rgba(244,63,94,0.2)'},onClick:()=>deleteShape(s.id)},h('i',{className:'ti ti-x',style:{fontSize:12}}))
+          )
+        ))
+      )
+    ),
+
+    // Quick reference
+    h('div',{className:'g2 mt20'},
+      h('div',{className:'card'},
+        h('div',{className:'section-title'},'String Reference'),
+        h('div',null,
+          [['e (1st)','E4','Thinnest string','#f43f5e'],['B (2nd)','B3','','#f59e0b'],['G (3rd)','G3','','#10b981'],['D (4th)','D3','','#3b82f6'],['A (5th)','A2','','#8b5cf6'],['E (6th)','E2','Thickest string','#a78bfa']].map(([s,n,tip,c])=>
+            h('div',{key:s,style:{display:'flex',alignItems:'center',gap:10,padding:'7px 0',borderBottom:'1px solid rgba(255,255,255,0.04)'}},
+              h('span',{style:{fontFamily:'var(--mono)',fontSize:13,fontWeight:700,color:c,width:56}},s),
+              h('span',{style:{fontSize:13,color:'#94a3b8',flex:1}},n+(tip?' — '+tip:'')),
+              h('span',{style:{width:14,height:14,borderRadius:'50%',background:NOTE_COLORS[n[0]]||c,display:'inline-block',flexShrink:0}})
+            )
+          )
+        )
+      ),
+      h('div',{className:'card'},
+        h('div',{className:'section-title'},'How to Use'),
+        h('div',{style:{fontSize:13,color:'#94a3b8',lineHeight:1.8}},
+          h('div',null,'① Click any fret dot to mark a note'),
+          h('div',null,'② Pick a color from the palette to color-code (e.g. root = red, 3rd = purple)'),
+          h('div',null,'③ Add a label like "R", "3", "5", "7" for chord tones'),
+          h('div',null,'④ Switch to Scale Mode to visualize any scale / mode'),
+          h('div',null,'⑤ Save your diagram as a named shape to recall later'),
+          h('div',{style:{marginTop:10,padding:10,background:'rgba(139,92,246,0.08)',borderRadius:8,fontSize:12}},
+            '💡 Tip: Use red for the root, purple for the 3rd, cyan for the 5th, gold for the 7th — build chord maps visually.'
+          )
+        )
+      )
+    )
+  );
+}
+
+// ── Nav items ─────────────────────────────────────────────────
+const NAV=[
+  {id:'dashboard',label:'Dashboard',icon:'ti-home'},
+  {id:'roadmap',label:'Roadmap',icon:'ti-map-2'},
+  {id:'chords',label:'Chord Vault',icon:'ti-music',badge:'12'},
+  {id:'practice',label:'Practice',icon:'ti-clock'},
+  {id:'songs',label:'Song Study',icon:'ti-vinyl'},
+  {id:'coach',label:'AI Coach',icon:'ti-brain',badge:'AI'},
+  {id:'resources',label:'Resources',icon:'ti-books'},
+  {id:'journal',label:'Journal',icon:'ti-notebook'},
+  {id:'fretboard',label:'Fretboard',icon:'ti-layout-board'},
+];
+
+// ── App root ──────────────────────────────────────────────────
+function App(){
+  const [page,setPage]=useState('dashboard');
+  const [checks,setChecks]=useState(LS('checks',[false,false,false,false,false]));
+  const [phaseDone,setPhaseDone]=useState(LS('phaseDone',{}));
+  const [streak,setStreak]=useState(LS('streak',7));
+  const [xp,setXp]=useState(LS('xp',1240));
+
+  useEffect(()=>SS('checks',checks),[checks]);
+  useEffect(()=>SS('phaseDone',phaseDone),[phaseDone]);
+  useEffect(()=>SS('streak',streak),[streak]);
+  useEffect(()=>SS('xp',xp),[xp]);
+
+  const xpPct=Math.round(((xp%1000)/1000)*100);
+
+  const pages={
+    dashboard:h(Dashboard,{checks,setChecks,streak,xp,phaseDone}),
+    roadmap:h(Roadmap,{phaseDone,setPhaseDone}),
+    chords:h(ChordVault,null),
+    practice:h(Practice,{streak,setStreak,xp,setXp}),
+    songs:h(SongStudy,null),
+    coach:h(AICoach,null),
+    resources:h(Resources,null),
+    journal:h(Journal,null),
+    fretboard:h(Fretboard,null),
+  };
+
+  return h('div',{className:'app'},
+    h('nav',{className:'sidebar'},
+      h('div',{className:'logo'},
+        h('div',{className:'logo-mark'},'♪'),
+        h('div',null,h('div',{className:'logo-text'},'Jazz Journey'),h('div',{className:'logo-sub'},'your musical OS'))
+      ),
+      h('div',{className:'nav-section'},'Navigate'),
+      NAV.map(n=>h('div',{key:n.id,className:'nav-item'+(page===n.id?' active':''),onClick:()=>setPage(n.id)},
+        h('i',{className:'ti '+n.icon}),
+        h('span',null,n.label),
+        n.badge&&h('span',{className:'nav-badge'},n.badge)
+      )),
+      h('div',{className:'sidebar-bottom'},
+        h('div',{className:'xp-row'},h('span',null,'Level 4 — '+xp+' XP'),h('span',null,xpPct+'%')),
+        h('div',{className:'xp-track'},h('div',{className:'xp-fill',style:{width:xpPct+'%'}})),
+        h('div',{className:'streak-row'},h('span',null,'🔥'),h('span',null,streak+' day streak'))
+      )
+    ),
+    h('main',{className:'main'},pages[page]||pages.dashboard)
+  );
+}
+
+ReactDOM.render(h(App,null),document.getElementById('root'));
+</script>
+</body>
+</html>
